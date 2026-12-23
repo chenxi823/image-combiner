@@ -1,0 +1,25 @@
+node_modules/
+dist*/
+release/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+*.tmp
+*.bak
+
+# Local configuration and secrets
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

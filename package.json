@@ -1,0 +1,77 @@
+{
+  "name": "image-combiner",
+  "version": "0.1.0",
+  "description": "Combine local images into PDF, CBZ and fixed-layout EPUB books",
+  "main": "dist-electron/main/main.js",
+  "build": {
+    "appId": "com.imagecombiner.app",
+    "productName": "Image Combiner",
+    "files": [
+      "dist-electron/main/*.js",
+      "dist-renderer/**/*",
+      "assets/app-icon.png",
+      "!**/*.map",
+      "!node_modules/{pdf-lib,sharp}/src/**/*",
+      "!node_modules/jszip/{.codeclimate.yml,.editorconfig,.eslintrc.js,CHANGES.md,sponsors.md}",
+      "!node_modules/readable-stream/{doc/**/*,CONTRIBUTING.md,GOVERNANCE.md}",
+      "!node_modules/util-deprecate/History.md"
+    ],
+    "extraFiles": [
+      { "from": "node_modules/react/LICENSE", "to": "LICENSE.react-react-dom-scheduler.txt" },
+      { "from": "node_modules/@img/sharp-win32-x64/README.md", "to": "NOTICE.sharp-win32-x64.md" },
+      { "from": "node_modules/isarray/README.md", "to": "NOTICE.isarray.md" }
+    ],
+    "asarUnpack": ["node_modules/@img/**/*"],
+    "npmRebuild": false,
+    "compression": "maximum",
+    "electronLanguages": ["en-US", "zh-CN", "zh-TW"],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "signExecutable": false,
+      "target": ["portable"]
+    },
+    "portable": {
+      "artifactName": "Image-Combiner-${version}-win-${arch}.${ext}"
+    },
+    "directories": {
+      "buildResources": "assets"
+    }
+  },
+  "scripts": {
+    "dev": "npm run build:main && concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "npm run build:renderer && npm run build:main",
+    "package:win": "npm run build && electron-builder --win portable --x64 --publish never",
+    "build:renderer": "vite build",
+    "build:main": "tsc -p tsconfig.electron.json",
+    "start": "electron .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^32.2.7",
+    "electron-builder": "26.15.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8",
+    "wait-on": "^8.0.1"
+  },
+  "allowScripts": {
+    "electron@32.3.3": true,
+    "electron-winstaller@5.4.0": true,
+    "sharp@0.33.5": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true
+  }
+}
